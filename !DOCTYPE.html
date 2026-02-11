@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>ระบบสำรวจสัตว์ งานสัตวแพทย์</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+body { font-family: "Sarabun", Arial, sans-serif; background:#f4f6fb; margin:0; }
+header { background:#fff; padding:20px; text-align:center; border-bottom:4px solid #2c3e90; }
+main { max-width:900px; margin:30px auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 6px 15px rgba(0,0,0,.1); }
+.center-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; }
+.center-card { border:1px solid #ddd; border-radius:8px; padding:15px; text-align:center; background:#f9fafc; }
+.center-card button { margin-top:10px; padding:10px 18px; background:#2c3e90; color:#fff; border:none; border-radius:6px; cursor:pointer; }
+label { display:block; margin-top:10px; }
+input, select { width:100%; padding:6px; margin-top:4px; }
+.pet-card { border:1px solid #ccc; padding:10px; margin-top:10px; border-radius:6px; }
+footer { text-align:center; padding:15px; color:#666; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;">
+    
+    <div style="text-align:center;">
+      <div style="border-bottom:2px solid #2c3e90; padding-bottom:10px; margin-bottom:10px;">
+        <h1 style="margin:0;font-size:26px;">เทศบาลนครอุบลราชธานี</h1>
+        <h2 style="margin:5px 0 0;font-size:20px;font-weight:normal;">กองสาธารณสุขและสิ่งแวดล้อม ฝ่ายบริการสาธารณสุข</h2>
+      </div>
+      <div>
+        <h3 style="margin:5px 0 0;font-size:18px;">งานสัตวแพทย์</h3>
+        <p style="margin:0;font-size:16px;">แบบสำรวจสัตว์ ประจำปีงบประมาณ 2569</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<h2 style="text-align:center">เลือกศูนย์บริการสาธารณสุขตามสถานที่อยู่เจ้าของสัตว์</h2>
+<div class="center-list">
+  <div class="center-card">ศูนย์บริการสาธารณสุขศูนย์ที่ 1<br><button type="button" onclick="openForm(1)">กดเริ่มสำรวจเพื่อกรอกข้อมูลด้านล่าง</button></div>
+  <div class="center-card">ศูนย์บริการสาธารณสุขศูนย์ที่ 2<br><button type="button" onclick="openForm(2)">กดเริ่มสำรวจเพื่อกรอกข้อมูลด้านล่าง</button></div>
+  <div class="center-card">ศูนย์บริการสาธารณสุขศูนย์ที่ 3<br><button type="button" onclick="openForm(3)">กดเริ่มสำรวจเพื่อกรอกข้อมูลด้านล่าง</button></div>
+  <div class="center-card">ศูนย์บริการสาธารณสุขศูนย์ที่ 4<br><button type="button" onclick="openForm(4)">กดเริ่มสำรวจเพื่อกรอกข้อมูลด้านล่าง</button></div>
+  <div class="center-card">ศูนย์บริการสาธารณสุขศูนย์ที่ 5<br><button type="button" onclick="openForm(5)">กดเริ่มสำรวจเพื่อกรอกข้อมูลด้านล่าง</button></div>
+  <div class="center-card">ศูนย์บริการสาธารณสุขศูนย์ที่ 6<br><button type="button" onclick="openForm(6)">กดเริ่มสำรวจเพื่อกรอกข้อมูลด้านล่าง</button></div>
+  <div class="center-card">ศูนย์บริการสาธารณสุขศูนย์ที่ 7<br><button type="button" onclick="openForm(7)">กดเริ่มสำรวจเพื่อกรอกข้อมูลด้านล่าง</button></div>
+</div>
+
+<div id="formSection" style="display:none; margin-top:40px;">
+<h2>แบบฟอร์มสำรวจสัตว์</h2>
+<p id="centerLabel" style="font-weight:bold;color:#2c3e90"></p>
+<form id="surveyForm">
+<input type="hidden" id="centerId"><input type="hidden" id="centerName">
+
+<label>ปีงบประมาณ</label>
+<input type="number" id="year" value="2569" required>
+
+<label>ชุมชน</label>
+<input type="text" id="community" placeholder="กรอกชื่อชุมชน" required>
+
+<label>ประเภทสัตว์</label>
+<select id="animalType" required>
+  <option value="">-- เลือก --</option>
+  <option>ไม่มี</option>
+  <option>สุนัข</option><option>แมว</option><option>โค</option><option>เป็ด</option><option>ไก่</option><option>สุกร</option><option>นก</option><option>แพะ</option><option>ม้า</option><option value="อื่นๆโปรดระบุ">อื่น ๆ โปรดระบุ</option>
+</select> 
+
+<div id="otherAnimalBox" style="display:none; margin-top:10px;">
+  <label>ระบุชนิดสัตว์</label>
+  <input type="text" id="otherAnimalType" placeholder="เช่น กระต่าย, เต่า">
+
+  <label>ระบุจำนวน</label>
+  <input type="number" id="otherAnimalQty" min="1">
+</div>
+
+<div id="petQtyBox">
+  <label>จำนวนสัตว์เลี้ยง</label>
+  <input type="number" id="petQty" min="0" max="100" value="0">
+</div>
+
+<div id="petList"></div>
+
+<h3>ข้อมูลผู้บันทึก</h3>
+<label>ชื่อเจ้าของสัตว์เลี้ยง</label>
+<input type="text" id="recorderName">
+
+<label>หมายเลขบัตรประชาชน เจ้าของสัตว์เลี้ยง (13 หลัก)</label>
+<input type="text" id="citizenId" maxlength="13" minlength="13" pattern="\d{13}" required>
+
+<label>บ้านเลขที่ เจ้าของสัตว์เลี้ยง</label><input id="addrNo">
+<label>ถนน</label><input id="road">
+<label>ซอย</label><input id="soi">
+<label>ตำบล</label><input id="subdistrict">
+<label>อำเภอ</label><input id="district">
+<label>จังหวัด</label><input id="province">
+
+<label>เบอร์โทรศัพท์</label>
+<input type="text" id="phone">
+
+<button type="submit" style="margin-top:15px;padding:10px 20px;background:#2c3e90;color:#fff;border:none;border-radius:6px;">บันทึกข้อมูล</button>
+</form>
+<p id="status" style="margin-top:15px;"></p>
+</div>
+</main>
+
+<footer>© เทศบาลนครอุบลราชธานี | กองสาธารณสุขและสิ่งแวดล้อม งานสัตวแพทย์ 045-246060 ต่อ 180 280</footer>
+
+<script>
+function openForm(center) {
+  const names = {
+    1:'ศูนย์บริการสาธารณสุขศูนย์ที่ 1',
+    2:'ศูนย์บริการสาธารณสุขศูนย์ที่ 2',
+    3:'ศูนย์บริการสาธารณสุขศูนย์ที่ 3',
+    4:'ศูนย์บริการสาธารณสุขศูนย์ที่ 4',
+    5:'ศูนย์บริการสาธารณสุขศูนย์ที่ 5',
+    6:'ศูนย์บริการสาธารณสุขศูนย์ที่ 6',
+    7:'ศูนย์บริการสาธารณสุขศูนย์ที่ 7'
+  };
+
+  document.getElementById('formSection').style.display = 'block';
+
+  // เก็บเลขศูนย์
+  document.getElementById('centerId').value = center;
+    updateCommunityByCenter(center);
+
+  // ⭐ เก็บชื่อศูนย์ตัวจริง (หัวใจของการแยก Sheet)
+  document.getElementById('centerName').value = names[center];
+
+  // แสดงผลบนหน้าเว็บ
+  document.getElementById('centerLabel').innerText =
+    'ศูนย์ที่กำลังบันทึกข้อมูล: ' + names[center];
+}
+
+const petQtyInput = document.getElementById('petQty');
+const petList = document.getElementById('petList');
+petQtyInput.addEventListener('input', syncPetList);
+
+function syncPetList() {
+
+  const qty = parseInt(petQtyInput.value || 0);
+  const type = document.getElementById('animalType')?.value;
+
+  /* ===== บังคับกรอกชื่อผู้บันทึกเมื่อมีสัตว์ ===== */
+  const ownerInput = document.getElementById('recorderName');
+  if (qty > 0) {
+    ownerInput.required = true;
+    ownerInput.placeholder = 'กรุณากรอกชื่อผู้บันทึกข้อมูล';
+  } else {
+    ownerInput.required = false;
+    ownerInput.placeholder = '';
+  }
+
+  /* ===== สร้าง / ลบ pet-card ตามจำนวน ===== */
+  while (petList.children.length < qty) {
+    petList.appendChild(createPetCard(petList.children.length + 1));
+  }
+  while (petList.children.length > qty) {
+    petList.removeChild(petList.lastChild);
+  }
+}
+
+function toggleRabiesDate(selectEl){
+  const card = selectEl.closest('.pet-card');
+  const dateInput = card.querySelector('.rabiesDate');
+  if(selectEl.value === 'เคยฉีดวัคซีนพิษสุนัขบ้า'){
+    dateInput.style.display = 'block';
+    dateInput.required = true;
+  }else{
+    dateInput.style.display = 'none';
+    dateInput.required = false;
+    dateInput.value = '';
+  }
+}
+
+function toggleContraceptiveDate(sel){
+  const card = sel.closest('.pet-card');
+  const date = card.querySelector('.contraceptiveDate');
+  if(sel.value==='ฉีดยาคุม'){ date.style.display='block'; date.required=true; }
+  else { date.style.display='none'; date.required=false; date.value=''; }
+}
+
+function createPetCard(no) {
+  const d=document.createElement('div');
+  d.className='pet-card';
+  d.innerHTML=`<strong>สัตว์ตัวที่ ${no}</strong>
+    <input class="petName" placeholder="ชื่อสัตว์">
+    <select class="gender"><option>ผู้</option><option>เมีย</option><option>ไม่ระบุ</option></select>
+    <input type="number" class="ageYear" placeholder="อายุ (ปี)" min="0">
+    <input type="number" class="ageMonth" placeholder="อายุ (เดือน)" min="0" max="11">
+    <input class="color" placeholder="สี / ตำหนิ">
+    <select class="sterilization" onchange="toggleContraceptiveDate(this)"><option>ยังไม่ทำหมัน</option><option>ทำหมันแล้ว</option><option>ฉีดยาคุม</option></select>
+    <input type="date" class="contraceptiveDate" style="display:none">
+    <select class="rabies" onchange="toggleRabiesDate(this)"><option>ไม่เคยฉีดวัคซีนพิษสุนัขบ้า</option><option>เคยฉีดวัคซีนพิษสุนัขบ้า</option></select>
+    <input type="date" class="rabiesDate" style="display:none" placeholder="วันที่ฉีดวัคซีนพิษสุนัขบ้าล่าสุด">
+    <select class="raising"><option>เลี้ยงในพื้นที่จำกัดตลอดเวลา</option><option>เลี้ยงในพื้นที่จำกัดบางเวลา</option><option>เลี้ยงแบบปล่อยตลอดเวลา</option></select>
+    <select class="location"><option>บ้านพักอาศัย</option><option>สถานที่ราชการ</option><option>วัด</option><option>ตลาด</option><option>บริเวณหมู่บ้าน</option><option>สถานที่เอกชน</option></select>`;
+  return d;
+}
+
+ </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // หา input ผู้บันทึกข้อมูล (ใช้เป็นจุดอ้างอิงในการแทรก)
+  const recorderInput = document.getElementById('recorderName');
+  if (!recorderInput) return;
+
+  /* ===== label สัตวแพทย์ผู้ฉีด ===== */
+  const vetLabel = document.createElement('label');
+  vetLabel.textContent = 'สัตวแพทย์ผู้ฉีด';
+
+  /* ===== select สัตวแพทย์ผู้ฉีด ===== */
+  const vetSelect = document.createElement('select');
+  vetSelect.id = 'vetProvider';
+  vetSelect.required = true;
+  vetSelect.innerHTML = `
+    <option value="">-- เลือก --</option>
+    <option value="เทศบาลนครอุบลราชธานี/งานสัตวแพทย์">เทศบาลนครอุบลราชธานี / งานสัตวแพทย์</option>
+    <option value="คลินิก/โรงพยาบาลสัตว์">คลินิก / โรงพยาบาลสัตว์</option>
+    <option value="อาสาปศุสัตว์ที่ได้รับแต่งตั้ง">อาสาปศุสัตว์ที่ได้รับแต่งตั้ง</option>
+    <option value="คนรู้จัก">คนรู้จัก</option>
+    <option value="ฉีดเอง">ฉีดเอง</option>
+    <option value="อื่นๆ">อื่น ๆ</option>
+  `;
+
+  /* ===== ช่องกรอกชื่อเพิ่มเติม (ซ่อนเริ่มต้น) ===== */
+  const vetOtherInput = document.createElement('input');
+  vetOtherInput.type = 'text';
+  vetOtherInput.id = 'vetProviderOther';
+  vetOtherInput.placeholder = 'ระบุชื่อสัตวแพทย์ / ผู้ฉีด';
+  vetOtherInput.style.display = 'none';
+
+  /* ===== การแสดง/ซ่อนช่องกรอกชื่อ ===== */
+  vetSelect.addEventListener('change', function () {
+    if (this.value === 'อื่นๆ') {
+      vetOtherInput.style.display = 'block';
+      vetOtherInput.required = true;
+    } else {
+      vetOtherInput.style.display = 'none';
+      vetOtherInput.required = false;
+      vetOtherInput.value = '';
+    }
+  });
+
+  /* ===== แทรกลงในฟอร์ม ===== */
+  recorderInput.insertAdjacentElement('afterend', vetOtherInput);
+  recorderInput.insertAdjacentElement('afterend', vetSelect);
+  recorderInput.insertAdjacentElement('afterend', vetLabel);
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  /* 1) เปลี่ยนชื่อ label */
+  document.querySelectorAll('label').forEach(label => {
+    if (label.textContent.trim() === 'ชื่อเจ้าของสัตว์เลี้ยง') {
+      label.textContent = 'ผู้บันทึกข้อมูล / ผู้สำรวจข้อมูล';
+    }
+  });
+
+  /* 2) เพิ่มช่องตำแหน่ง */
+  const recorderInput = document.getElementById('recorderName');
+  const phoneInput = document.getElementById('phone');
+
+  if (recorderInput) {
+    const roleLabel = document.createElement('label');
+    roleLabel.textContent = 'ตำแหน่ง';
+
+    const roleSelect = document.createElement('select');
+    roleSelect.id = 'recorderRole';
+    roleSelect.required = true;
+    roleSelect.innerHTML = `
+      <option value="">-- เลือกตำแหน่ง --</option>
+      <option>เจ้าของสัตว์เลี้ยง</option>
+      <option>อสม.</option>
+    `;
+
+    recorderInput.insertAdjacentElement('afterend', roleSelect);
+    roleSelect.insertAdjacentElement('beforebegin', roleLabel);
+
+    /* 3) ถ้าเลือก อสม. ต้องกรอกเบอร์โทร */
+    roleSelect.addEventListener('change', function () {
+      if (!phoneInput) return;
+
+      if (this.value === 'อสม.') {
+        phoneInput.required = true;
+        phoneInput.placeholder = 'กรุณากรอกเบอร์โทรศัพท์ (อสม.)';
+      } else {
+        phoneInput.required = false;
+        phoneInput.placeholder = '';
+      }
+    });
+  }
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const citizenInput = document.getElementById('citizenId');
+  if (!citizenInput) return;
+
+  /* ไล่ย้อนขึ้นไปลบ label + select + input ที่เป็นช่องสัตวแพทย์ผู้ฉีด */
+  let el = citizenInput.previousElementSibling;
+
+  while (el) {
+    // 
+    if (el.tagName === 'LABEL' && el.textContent.includes('สัตวแพทย์ผู้ฉีด')) {
+      const select = el.nextElementSibling;
+      const otherInput = select && select.nextElementSibling;
+
+      if (select && select.tagName === 'SELECT') select.remove();
+      if (otherInput && otherInput.tagName === 'INPUT') otherInput.remove();
+
+      el.remove();
+      break;
+    }
+
+    el = el.previousElementSibling;
+  }
+
+});
+</script>
+<script>
+document.addEventListener('change', function (e) {
+
+  /* ---------- กรณี ฉีดยาคุม ---------- */
+  if (e.target.classList.contains('sterilization')) {
+    const card = e.target.closest('.pet-card');
+    let box = card.querySelector('.contraceptiveVetBox');
+
+    if (e.target.value === 'ฉีดยาคุม') {
+      if (!box) {
+        box = createVetBox('สัตวแพทย์ผู้ฉีดยาคุม');
+        box.classList.add('contraceptiveVetBox');
+        e.target.insertAdjacentElement('afterend', box);
+      }
+      box.style.display = 'block';
+    } else {
+      if (box) box.style.display = 'none';
+    }
+  }
+
+  /* ---------- กรณี วัคซีนพิษสุนัขบ้า ---------- */
+  if (e.target.classList.contains('rabies')) {
+    const card = e.target.closest('.pet-card');
+    let box = card.querySelector('.rabiesVetBox');
+
+    if (e.target.value === 'เคยฉีดวัคซีนพิษสุนัขบ้า') {
+      if (!box) {
+        box = createVetBox('สัตวแพทย์ผู้ฉีดวัคซีนพิษสุนัขบ้า');
+        box.classList.add('rabiesVetBox');
+        e.target.insertAdjacentElement('afterend', box);
+      }
+      box.style.display = 'block';
+    } else {
+      if (box) box.style.display = 'none';
+    }
+  }
+
+});
+
+/* ---------- ฟังก์ชันสร้างช่องสัตวแพทย์ผู้ฉีด ---------- */
+function createVetBox(labelText) {
+  const wrap = document.createElement('div');
+  wrap.style.marginTop = '6px';
+
+  wrap.innerHTML = `
+    <label>${labelText}</label>
+    <select class="vetSource">
+      <option value="">-- เลือก --</option>
+      <option>เทศบาลนครอุบลราชธานี / งานสัตวแพทย์</option>
+      <option>คลินิก / โรงพยาบาลสัตว์</option>
+      <option>อาสาปศุสัตว์ที่ได้รับแต่งตั้ง</option>
+      <option>คนรู้จัก</option>
+      <option>ฉีดเอง</option>
+      <option>อื่นๆ</option>
+    </select>
+    <input type="text" class="vetName" placeholder="กรอกชื่อสัตวแพทย์ / ผู้ฉีด" style="display:none">
+  `;
+
+  const select = wrap.querySelector('.vetSource');
+  const input = wrap.querySelector('.vetName');
+
+  select.addEventListener('change', function () {
+    if (this.value === 'อื่นๆ') {
+      input.style.display = 'block';
+      input.required = true;
+    } else {
+      input.style.display = 'none';
+      input.required = false;
+      input.value = '';
+    }
+  });
+
+  return wrap;
+}
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const roleSelect = document.getElementById('recorderRole');
+  const phoneInput = document.getElementById('phone');
+  const centerIdInput = document.getElementById('centerId');
+
+  if (!roleSelect) return;
+
+  /* ล้าง option เดิม แล้วสร้างใหม่ */
+  roleSelect.innerHTML = `
+    <option value="">-- เลือกตำแหน่ง --</option>
+    <option>เจ้าของสัตว์เลี้ยง</option>
+  `;
+
+  /* เพิ่ม อสม. ตามศูนย์ 1 - 7 */
+  for (let i = 1; i <= 7; i++) {
+    const opt = document.createElement('option');
+    opt.value = `อสม.ศูนย์บริการสาธารณสุขศูนย์ที่ ${i}`;
+    opt.textContent = `อสม.ศูนย์บริการสาธารณสุขศูนย์ที่ ${i}`;
+    roleSelect.appendChild(opt);
+  }
+
+  /* เงื่อนไข: ถ้าเลือก อสม. ต้องกรอกเบอร์โทร */
+  roleSelect.addEventListener('change', function () {
+    if (!phoneInput) return;
+
+    if (this.value.startsWith('อสม.ศูนย์บริการสาธารณสุข')) {
+      phoneInput.required = true;
+      phoneInput.placeholder = 'กรุณากรอกเบอร์โทรศัพท์ (อสม.)';
+    } else {
+      phoneInput.required = false;
+      phoneInput.placeholder = '';
+    }
+  });
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const phoneInput = document.getElementById('phone');
+  if (!phoneInput) return;
+
+  /* ===== label ===== */
+  const label = document.createElement('label');
+  label.innerHTML = 'สถานที่เลี้ยง <span style="color:red">*</span>';
+
+  /* ===== select ===== */
+  const select = document.createElement('select');
+  select.id = 'raisingPlace';
+  select.required = true;
+  select.style.display = 'block';
+  select.style.marginTop = '6px';
+
+  select.innerHTML = `
+    <option value="">-- กรุณาเลือกสถานที่เลี้ยง --</option>
+    <option value="ไม่ใช่สถานที่เดียวกับเจ้าของสัตว์">
+      ไม่ใช่สถานที่เดียวกับเจ้าของสัตว์
+    </option>
+    <option value="สถานที่เดียวกับเจ้าของสัตว์">
+      สถานที่เดียวกับเจ้าของสัตว์
+    </option>
+    <option value="ไม่มี">
+      ไม่มี
+    </option>
+  `;
+
+  phoneInput.insertAdjacentElement('afterend', select);
+  select.insertAdjacentElement('beforebegin', label);
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const citizenInput = document.getElementById('citizenId');
+  if (!citizenInput) return;
+
+  /* ป้องกันการสร้างซ้ำ */
+  if (document.getElementById('ownerInfoTitle')) return;
+
+  const ownerTitle = document.createElement('h3');
+  ownerTitle.id = 'ownerInfoTitle';
+  ownerTitle.textContent = 'ข้อมูลเจ้าของสัตว์';
+
+  /* ตั้งค่าสีเป็นสีดำ */
+  ownerTitle.style.marginTop = '20px';
+  ownerTitle.style.color = '#000';
+
+  const citizenLabel = citizenInput.previousElementSibling;
+  if (citizenLabel && citizenLabel.tagName === 'LABEL') {
+    citizenLabel.insertAdjacentElement('beforebegin', ownerTitle);
+  }
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  /* เพิ่ม style responsive */
+  const style = document.createElement('style');
+  style.textContent = `
+    @media (max-width: 600px) {
+
+      header {
+        padding: 15px 10px;
+      }
+
+      header h1 {
+        font-size: 20px !important;
+      }
+
+      header h2 {
+        font-size: 16px !important;
+      }
+
+      header h3 {
+        font-size: 16px !important;
+      }
+
+      header p {
+        font-size: 14px !important;
+      }
+
+    }
+  `;
+  document.head.appendChild(style);
+
+});
+</script>
+<script>
+(function () {
+
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbyV6jiWnxEVYvmTMGAfavLO8p0pS_jWEZiv5_O1kVp9d99vOrrezUe9-KrXUg84yAjM/exec";
+
+  const form = document.getElementById('surveyForm');
+  if (!form) return;
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    /* ---------- สัตว์ ---------- */
+    let pets = [];
+    if (document.getElementById('animalType').value !== 'ไม่มี') {
+      pets = [...document.querySelectorAll('.pet-card')].map((card, i) => {
+
+        const getVet = (box) => {
+          if (!box) return '';
+          const src = box.querySelector('.vetSource')?.value || '';
+          const name = box.querySelector('.vetName')?.value || '';
+          return src === 'อื่นๆ' ? name : src;
+        };
+
+        return {
+          no: i + 1,
+          name: card.querySelector('.petName')?.value || '',
+          gender: card.querySelector('.gender')?.value || '',
+          ageYear: card.querySelector('.ageYear')?.value || '',
+          ageMonth: card.querySelector('.ageMonth')?.value || '',
+          color: card.querySelector('.color')?.value || '',
+          sterilization: card.querySelector('.sterilization')?.value || '',
+          contraceptiveDate: card.querySelector('.contraceptiveDate')?.value || '',
+          contraceptiveVet: getVet(card.querySelector('.contraceptiveVetBox')),
+          rabies: card.querySelector('.rabies')?.value || '',
+          rabiesDate: card.querySelector('.rabiesDate')?.value || '',
+          rabiesVet: getVet(card.querySelector('.rabiesVetBox')),
+          raising: card.querySelector('.raising')?.value || '',
+          location: card.querySelector('.location')?.value || ''
+        };
+      });
+    }
+
+    /* ---------- payload ---------- */
+    const payload = {
+  timestamp: new Date().toISOString(),
+  centerId: document.getElementById('centerId')?.value || '',
+  centerName: document.getElementById('centerName')?.value || '',
+  year: document.getElementById('year')?.value || '',
+  community: document.getElementById('community')?.value || '',
+  animalType: document.getElementById('animalType')?.value || '',
+
+  /* ✅⭐ เพิ่ม 2 ตัวนี้ ⭐✅ */
+  otherAnimalType: document.getElementById('otherAnimalType')?.value || '',
+  otherAnimalQty: document.getElementById('otherAnimalQty')?.value || '',
+  ownerName: document.getElementById('recorderName')?.value || '',
+  recorderName: document.getElementById('recorderName')?.value || '',
+  recorderRole: document.getElementById('recorderRole')?.value || '',
+  citizenId: document.getElementById('citizenId')?.value || '',
+  phone: document.getElementById('phone')?.value || '',
+  raisingPlace: document.getElementById('raisingPlace')?.value || '',
+  address: {
+    addrNo: document.getElementById('addrNo')?.value || '',
+    road: document.getElementById('road')?.value || '',
+    soi: document.getElementById('soi')?.value || '',
+    subdistrict: document.getElementById('subdistrict')?.value || '',
+    district: document.getElementById('district')?.value || '',
+    province: document.getElementById('province')?.value || ''
+  },
+  pets: pets
+};
+
+    document.getElementById('status').innerText = '⏳ กำลังบันทึกข้อมูล...';
+
+    try {
+      const res = await fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload) // ⭐ ห้ามใส่ headers
+      });
+
+      const result = JSON.parse(await res.text());
+
+      if (result.status === 'success') {
+        document.getElementById('status').innerText =
+          '✅ บันทึกข้อมูลลง Google Sheet เรียบร้อย';
+
+        form.reset();
+        document.getElementById('petList').innerHTML = '';
+        document.getElementById('petQty').value = 0;
+
+      } else {
+        document.getElementById('status').innerText =
+          '❌ บันทึกไม่สำเร็จ: ' + (result.message || 'ไม่ทราบสาเหตุ');
+        console.error(result);
+      }
+
+    } catch (err) {
+      console.error(err);
+      document.getElementById('status').innerText =
+        '❌ ไม่สามารถเชื่อมต่อ Google Script';
+    }
+
+  });
+
+})();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const phoneInput = document.getElementById('phone');
+  if (!phoneInput) return;
+
+  /* ===== label เบอร์โทรศัพท์บ้าน ===== */
+  const homePhoneLabel = document.createElement('label');
+  homePhoneLabel.textContent = 'เบอร์โทรศัพท์บ้าน';
+
+  /* ===== input เบอร์โทรศัพท์บ้าน ===== */
+  const homePhoneInput = document.createElement('input');
+  homePhoneInput.type = 'text';
+  homePhoneInput.id = 'homePhone';
+  homePhoneInput.placeholder = 'เช่น 045-123456';
+  homePhoneInput.pattern = '[0-9\\-]+';
+
+  /* ===== แทรกใต้เบอร์มือถือ ===== */
+  phoneInput.insertAdjacentElement('afterend', homePhoneInput);
+  homePhoneInput.insertAdjacentElement('beforebegin', homePhoneLabel);
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const communityInput = document.getElementById('community');
+  if (!communityInput) return;
+
+  /* ===== สร้าง select ===== */
+  const communitySelect = document.createElement('select');
+  communitySelect.id = 'communitySelect';
+  communitySelect.style.display = 'none';
+  communitySelect.required = true;
+
+  /* ===== รายชื่อชุมชนแยกตามศูนย์ ===== */
+  const communitiesByCenter = {
+
+    1: [
+      'ชุมชนวัดไชยมงคล',
+      'ชุมชนวัดสุปัฏน์',
+      'ชุมชนวัดศรีอุบลรัตนาราม',
+      'ชุมชนศาลาประชาคม',
+      'ชุมชนโรงเรียนอนุบาลอุบล',
+      'ชุมชนวัดทุ่งศรีเมือง 1',
+      'ชุมชนวัดทุ่งศรีเมือง 2',
+      'ชุมชนวัดหลวง 1',
+      'ชุมชนวัดหลวง 2',
+      'ชุมชนวัดกลาง',
+      'ชุมชนวัดเลียบ 1',
+      'ชุมชนวัดเลียบ 2',
+      'ชุมชนโรงเรียนเทศบาลบูรพา 1',
+      'ชุมชนโรงเรียนเทศบาลบูรพา 2'
+    ],
+
+    2: [
+      'โรงเรียนบ้านก้านเหลือง 1',
+      'โรงเรียนบ้านก้านเหลือง 2',
+      'โรงเรียนบ้านก้านเหลือง 3',
+      'วัดพระธาตุหนองบัว 1',
+            'วัดพระธาตุหนองบัว 2',
+      'โรงเรียนเทศบาล 2 หนองบัว',
+      'โรงเรียนโปลีเทคนิค 1',
+      'โรงเรียนโปลีเทคนิค 2',
+      'ศาลาหนองนาควาย 1',
+      'ศาลาหนองนาควาย 2',
+      'วัดบ้านนาควาย 1',
+      'วัดบ้านนาควาย 2',
+      'โรงเรียนเมืองอุบล 1',
+      'โรงเรียนเมืองอุบล 2'
+    ],
+
+    3: [
+      'ถนนพนม 1',
+      'ถนนพนม 2',
+      'โรงเรียนเบ็ญจะมะ 3',
+      'โรงเรียนเบ็ญจะมะ 4',
+      'วัดท่าวังหิน',
+      'หลังโรงเรียนเยาวเรศ 1',
+      'หลังโรงเรียนเยาวเรศ 2',
+      'หลังโรงเรียนเยาวเรศ 3',
+      'หลังโรงเรียนเยาวเรศ 4',
+      'ชุมชนสำนักงานที่ดินจังหวัดฯ',
+      'วัดโรมันคาทอลิค',
+      'โรงเรียนสามัคคี 3',
+      'วัดกุดคูณ',
+      'วิทยาลัยสารพัดช่าง'
+    ],
+
+    4: [
+      'วัดพลแพน',
+      'ตลาดสดเทศบาล 5',
+      'ศาลากลางบ้านดู่ 1',
+      'ศาลากลางบ้านดู่ 2',
+      'ศาลากลางบ้านดู่ 3',
+      'ศาลากลางบ้านดู่ 4',
+      'วัดศรีประดู่ 1',
+      'วัดศรีประดู่ 2',
+      'วัดบูรพา 1',
+      'วัดบูรพา 2',
+      'วัดบูรพา 3',
+      'วัดเลียบ 3'
+    ],
+
+    5: [
+      'วังทอง',
+      'วัดศรีแสงทอง',
+      'สหกรณ์การเกษตร 1',
+      'สหกรณ์การเกษตร 2',
+      'สหกรณ์การเกษตร 3',
+      'ดอนเจ้าปู่ทองแดง 1',
+      'ดอนเจ้าปู่ทองแดง 2',
+      'โรงเรียนปทุมวิทยากร 1',
+      'โรงเรียนปทุมวิทยากร 2',
+      'สำนักงานขนส่งจังหวัด',
+      'อุปลีสาน 6',
+      'วัดสารพัฒนึก 1',
+      'วัดสารพัฒนึก 2',
+      'วิทยาลัยพยาบาล',
+      'ทางเข้าคริสตจักร'
+    ],
+
+    6: [
+      'เฉลิมพระเกียรติ 1',
+      'เฉลิมพระเกียรติ 2',
+      'วัดป่าแสนอุดม 1',
+      'วัดป่าแสนอุดม 2',
+      'วัดป่าแสนอุดม 3',
+      'ต้นซอยสุขาอุปถัมภ์ 11',
+      'ท้ายซอยสุขาอุปถัมภ์ 11',
+      'พระศรีมหาโพธิ์ 1',
+      'พระศรีมหาโพธิ์ 2'
+    ],
+
+    7: [
+      'สนามกีฬากลาง 1',
+      'สนามกีฬากลาง 2',
+      'สนามกีฬากลาง 3',
+      'ชยางกูร 2.1 (1)',
+      'ชยางกูร 2.1 (2)',
+      'โรงเรียนนารีนุกูล',
+      'อยู่วงศ์ธรรม',
+      'โรงเรียนอัสสัมชัญ 1',
+      'โรงเรียนอัสสัมชัญ 2',
+      'วัดทองนพคุณ',
+      'วัดปทุมมาลัย 1',
+      'วัดปทุมมาลัย 2',
+      'วัดแจ้ง 1',
+      'วัดแจ้ง 2',
+      'โรงเรียนอุบลวิทยาคม 1',
+      'โรงเรียนอุบลวิทยาคม 2',
+      'วัดมหาวนาราม 1',
+      'วัดมหาวนาราม 2',
+      'วัดมณีวนาราม',
+      'ศาลเยาวชนและครอบครัว',
+      'วัดสว่างอารมณ์ 1',
+      'วัดสว่างอารมณ์ 2',
+      'โรงเรียนสามัคคี 1',
+      'โรงเรียนสามัคคี 2',
+      'วิทยาลัยเทคนิค 1',
+      'วิทยาลัยเทคนิค 2',
+      'โรงเรียนเบ็ญจะมะ 1',
+      'โรงเรียนเบ็ญจะมะ 2'
+    ]
+
+  };
+
+  /* แทรก select หลัง input */
+  communityInput.insertAdjacentElement('afterend', communitySelect);
+
+  /* ===== ฟังก์ชันเปลี่ยนชุมชนตามศูนย์ ===== */
+  window.updateCommunityByCenter = function (centerId) {
+
+    const list = communitiesByCenter[centerId];
+
+    if (list) {
+      communityInput.style.display = 'none';
+      communityInput.required = false;
+      communityInput.value = '';
+
+      communitySelect.style.display = 'block';
+      communitySelect.innerHTML =
+        '<option value="">-- เลือกชุมชน --</option>' +
+        list.map(c => `<option value="${c}">${c}</option>`).join('');
+    } else {
+      communitySelect.style.display = 'none';
+      communitySelect.value = '';
+
+      communityInput.style.display = 'block';
+      communityInput.required = true;
+    }
+  };
+
+  /* ===== ตอน submit โอนค่ากลับไป input ===== */
+  const form = document.getElementById('surveyForm');
+  form.addEventListener('submit', function () {
+    if (communitySelect.style.display !== 'none') {
+      communityInput.value = communitySelect.value;
+    }
+  });
+
+});
+</script>
+<script>
+/* ==================================================
+   FIX ชุมชนไม่ขึ้น โดยไม่แก้ไฟล์เดิม
+   ใช้ submit capture (ทำงานก่อนทุก submit เดิม)
+================================================== */
+document.addEventListener('submit', function (e) {
+
+  const form = e.target;
+  if (!form || form.id !== 'surveyForm') return;
+
+  const communityInput = document.getElementById('community');
+  const communitySelect = document.getElementById('communitySelect');
+
+  if (communityInput && communitySelect &&
+      communitySelect.style.display !== 'none') {
+
+    communityInput.value = communitySelect.value || '';
+  }
+
+}, true); // ⭐ true = capture phase
+</script>
+<script>
+/* ==================================================
+   HARD VALIDATION LOCK
+   ถ้าไม่ผ่าน = ห้ามส่งเด็ดขาด (ทุก submit)
+================================================== */
+document.addEventListener('submit', function (e) {
+
+  const form = e.target;
+  if (!form || form.id !== 'surveyForm') return;
+
+  const recorder = document.getElementById('recorderName');
+  const phone = document.getElementById('phone');
+  const animalType = document.getElementById('animalType');
+
+  /* -------- ผู้บันทึก -------- */
+  if (!recorder || !recorder.value.trim()) {
+    alert('กรุณากรอก ผู้บันทึกข้อมูล / ผู้สำรวจข้อมูล (ชื่อ-นามสกุล)');
+    recorder?.focus();
+    e.preventDefault();
+    e.stopImmediatePropagation(); // ⭐ ตัวนี้คือหัวใจ
+    return;
+  }
+
+  /* -------- เบอร์โทร 10 หลัก -------- */
+  if (!phone || !/^\d{10}$/.test(phone.value)) {
+    alert('กรุณากรอกเบอร์โทรศัพท์ให้ครบ 10 หลัก');
+    phone?.focus();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return;
+  }
+
+  /* -------- สุนัข / แมว -------- */
+  if (animalType.value === 'สุนัข' || animalType.value === 'แมว') {
+
+    const pets = document.querySelectorAll('.pet-card');
+    if (pets.length === 0) {
+      alert('กรุณาระบุข้อมูลสัตว์เลี้ยง');
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
+    }
+
+    for (let i = 0; i < pets.length; i++) {
+      const card = pets[i];
+      const no = i + 1;
+
+      const v = cls => card.querySelector(cls)?.value?.trim();
+
+      const base = [
+        ['ชื่อสัตว์', '.petName'],
+        ['เพศ', '.gender'],
+        ['สี / ตำหนิ', '.color'],
+        ['การทำหมัน', '.sterilization'],
+        ['วัคซีนพิษสุนัขบ้า', '.rabies'],
+        ['วิธีการเลี้ยง', '.raising'],
+        ['สถานที่เลี้ยง', '.location']
+      ];
+
+      for (const [label, cls] of base) {
+        if (!v(cls)) {
+          alert(`สัตว์ตัวที่ ${no} : กรุณากรอก ${label}`);
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+      }
+
+      if (!v('.ageYear') && !v('.ageMonth')) {
+        alert(`สัตว์ตัวที่ ${no} : กรุณากรอกอายุ`);
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+
+      if (v('.rabies') === 'เคยฉีดวัคซีนพิษสุนัขบ้า') {
+        if (!v('.rabiesDate') ||
+            !card.querySelector('.rabiesVetBox .vetSource')?.value) {
+          alert(`สัตว์ตัวที่ ${no} : กรุณากรอกข้อมูลวัคซีนพิษสุนัขบ้าให้ครบ`);
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+      }
+
+      if (v('.sterilization') === 'ฉีดยาคุม') {
+        if (!v('.contraceptiveDate') ||
+            !card.querySelector('.contraceptiveVetBox .vetSource')?.value) {
+          alert(`สัตว์ตัวที่ ${no} : กรุณากรอกข้อมูลฉีดยาคุมให้ครบ`);
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          return;
+        }
+      }
+    }
+  }
+
+}, true); // ⭐ capture phase
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // เปลี่ยนข้อความ label
+  document.querySelectorAll('label').forEach(label => {
+    if (label.textContent.replace(/\s+/g, '').includes('ผู้บันทึกข้อมูล/ผู้สำรวจข้อมูล')) {
+      label.textContent = 'ผู้บันทึกข้อมูล/ผู้สำรวจข้อมูล(ชื่อ-นามสกุล)';
+    }
+  });
+
+  // กรณีบางธีมใช้ placeholder แทน label
+  const recorder = document.getElementById('recorderName');
+  if (recorder && recorder.placeholder) {
+    recorder.placeholder = 'ผู้บันทึกข้อมูล/ผู้สำรวจข้อมูล(ชื่อ-นามสกุล)';
+  }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const citizenInput = document.getElementById('citizenId');
+  if (!citizenInput) return;
+
+  /* ===== กล่องรูปโปรไฟล์ ===== */
+  const wrap = document.createElement('div');
+  wrap.style.margin = '15px 0';
+  wrap.style.textAlign = 'center';
+
+  wrap.innerHTML = `
+    <label style="display:block;margin-bottom:8px;">
+      รูปโปรไฟล์เจ้าของสัตว์เลี้ยง
+    </label>
+    <img id="ownerPhotoPreview"
+         src=""
+         alt="preview"
+         style="
+           width:120px;
+           height:120px;
+           object-fit:cover;
+           border-radius:50%;
+           border:2px solid #2c3e90;
+           display:none;
+           margin-bottom:10px;
+         ">
+    <input type="file"
+           id="ownerPhoto"
+           accept="image/*"
+           capture="environment">
+  `;
+
+  /* ===== แทรกก่อนหัวข้อข้อมูลเจ้าของสัตว์ ===== */
+  const ownerTitle = document.getElementById('ownerInfoTitle');
+  if (ownerTitle) {
+    ownerTitle.insertAdjacentElement('beforebegin', wrap);
+  } else {
+    citizenInput.insertAdjacentElement('beforebegin', wrap);
+  }
+
+  /* ===== preview รูป ===== */
+  const fileInput = wrap.querySelector('#ownerPhoto');
+  const preview = wrap.querySelector('#ownerPhotoPreview');
+
+  fileInput.addEventListener('change', function () {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('กรุณาเลือกไฟล์รูปภาพเท่านั้น');
+      this.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  });
+});
+</script>
+<script>
+(function () {
+
+  const originalFetch = window.fetch;
+
+  window.fetch = function (url, options) {
+
+    if (!options || typeof options.body !== 'string') {
+      return originalFetch.call(this, url, options);
+    }
+
+    return new Promise((resolve, reject) => {
+      try {
+        const data = JSON.parse(options.body);
+
+        // เบอร์บ้าน
+        const homePhoneInput = document.getElementById('homePhone');
+        if (homePhoneInput) {
+          data.homePhone = homePhoneInput.value || '';
+        }
+
+        // รูปโปรไฟล์
+        const fileInput = document.getElementById('ownerPhoto');
+        if (fileInput && fileInput.files && fileInput.files[0]) {
+
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            data.ownerPhotoBase64 = e.target.result;
+            options.body = JSON.stringify(data);
+
+            originalFetch.call(window, url, options)
+              .then(resolve)
+              .catch(reject);
+          };
+          reader.readAsDataURL(fileInput.files[0]);
+
+        } else {
+          options.body = JSON.stringify(data);
+          originalFetch.call(window, url, options)
+            .then(resolve)
+            .catch(reject);
+        }
+
+      } catch (err) {
+        reject(err);
+      }
+    });
+  };
+
+})();
+</script>
+<script>
+/* ==================================================
+   HARD LOCK : ต้องอัปโหลดรูปโปรไฟล์
+================================================== */
+document.addEventListener('submit', function (e) {
+
+  const form = e.target;
+  if (!form || form.id !== 'surveyForm') return;
+
+  const photoInput = document.getElementById('ownerPhoto');
+
+  if (!photoInput || !photoInput.files || photoInput.files.length === 0) {
+    alert('กรุณาอัปโหลดรูปโปรไฟล์เจ้าของสัตว์เลี้ยง');
+    photoInput?.focus();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    return;
+  }
+
+}, true); // ⭐ capture phase
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const yearInput = document.getElementById('year');
+  if (!yearInput) return;
+
+  yearInput.value = '2569';
+  yearInput.readOnly = true;
+  yearInput.style.background = '#f0f0f0';
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  ['addrNo','road','subdistrict','district','province'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.required = true;
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const animalType = document.getElementById('animalType');
+  const otherBox = document.getElementById('otherAnimalBox');
+  const otherType = document.getElementById('otherAnimalType');
+  const otherQty = document.getElementById('otherAnimalQty');
+
+  const petQtyInput = document.getElementById('petQty');
+  const petList = document.getElementById('petList');
+
+  animalType.addEventListener('change', function () {
+
+    if (this.value === 'อื่นๆโปรดระบุ') {
+
+      /* แสดงช่องอื่นๆ */
+      otherBox.style.display = 'block';
+      otherType.required = true;
+      otherQty.required = true;
+
+      /* ซ่อนระบบสัตว์ตัวที่ 1 2 3 */
+      petQtyInput.value = 0;
+      petList.innerHTML = '';
+      petQtyInput.disabled = true;
+      petList.style.display = 'none';
+
+    } else {
+
+      /* กลับสู่โหมดปกติ */
+      otherBox.style.display = 'none';
+      otherType.required = false;
+      otherQty.required = false;
+      otherType.value = '';
+      otherQty.value = '';
+
+      petQtyInput.disabled = false;
+      petList.style.display = 'block';
+    }
+
+  });
+
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const animalType = document.getElementById('animalType');
+  const otherBox = document.getElementById('otherAnimalBox');
+  const otherType = document.getElementById('otherAnimalType');
+  const otherQty = document.getElementById('otherAnimalQty');
+
+  const petQtyBox = document.getElementById('petQtyBox');
+  const petQtyInput = document.getElementById('petQty');
+  const petList = document.getElementById('petList');
+
+  animalType.addEventListener('change', function () {
+
+    if (this.value === 'อื่นๆโปรดระบุ') {
+
+      /* ===== โหมดอื่น ๆ ===== */
+      otherBox.style.display = 'block';
+      otherType.required = true;
+      otherQty.required = true;
+
+      /* ❌ ซ่อน จำนวนสัตว์เลี้ยง + pet-card */
+      petQtyBox.style.display = 'none';
+      petQtyInput.value = 0;
+      petQtyInput.disabled = true;
+      petList.innerHTML = '';
+      petList.style.display = 'none';
+
+    } else {
+
+      /* ===== โหมดปกติ ===== */
+      otherBox.style.display = 'none';
+      otherType.required = false;
+      otherQty.required = false;
+      otherType.value = '';
+      otherQty.value = '';
+
+      petQtyBox.style.display = 'block';
+      petQtyInput.disabled = false;
+      petList.style.display = 'block';
+    }
+
+  });
+
+});
+</script>
+<script>
+/* ==================================================
+   เพิ่มรูปสัตว์เลี้ยง (เฉพาะสุนัข/แมว)
+   + บีบอัดรูป
+   + บังคับอัปโหลด
+   + แนบเข้า payload อัตโนมัติ
+   โดยไม่แก้ไฟล์เดิม
+================================================== */
+
+(function(){
+
+  /* ===== 1. แสดงช่องรูปเมื่อเป็น สุนัข/แมว ===== */
+  document.addEventListener('change', function(e){
+
+    if(e.target.id === 'animalType'){
+      togglePetPhotoBox();
+    }
+
+    if(e.target.classList.contains('petPhoto')){
+      previewPetPhoto(e.target);
+    }
+
+  });
+
+  function togglePetPhotoBox(){
+    const type = document.getElementById('animalType')?.value;
+    const show = (type === 'สุนัข' || type === 'แมว');
+
+    document.querySelectorAll('.pet-card').forEach(card=>{
+      let box = card.querySelector('.petPhotoBox');
+
+      if(!box){
+        box = createPhotoBox();
+        card.appendChild(box);
+      }
+
+      box.style.display = show ? 'block' : 'none';
+    });
+  }
+
+  function createPhotoBox(){
+    const div = document.createElement('div');
+    div.className = 'petPhotoBox';
+    div.style.marginTop = '10px';
+    div.style.display = 'none';
+
+    div.innerHTML = `
+      <label>รูปภาพสัตว์เลี้ยง</label>
+      <img class="petPhotoPreview"
+           style="width:120px;height:120px;object-fit:cover;border-radius:8px;display:none;margin-bottom:6px;">
+      <input type="file"
+             class="petPhoto"
+             accept="image/*"
+             capture="environment">
+    `;
+    return div;
+  }
+
+  function previewPetPhoto(input){
+    const file = input.files[0];
+    if(!file || !file.type.startsWith('image/')) return;
+
+    const reader = new FileReader();
+    const preview = input.closest('.petPhotoBox')
+                         .querySelector('.petPhotoPreview');
+
+    reader.onload = e=>{
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /* ===== 2. บีบอัดรูป ===== */
+  function compressImage(file, maxWidth = 800, quality = 0.7){
+    return new Promise(resolve=>{
+      const img = new Image();
+      const reader = new FileReader();
+
+      reader.onload = e => img.src = e.target.result;
+
+      img.onload = function(){
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(maxWidth / img.width, 1);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ===== 3. ดัก fetch เดิม เพื่อแนบรูปเข้า payload ===== */
+  const originalFetch = window.fetch;
+
+  window.fetch = async function(url, options){
+
+    if(!options || typeof options.body !== 'string'){
+      return originalFetch.call(this, url, options);
+    }
+
+    try{
+      const data = JSON.parse(options.body);
+
+      if(data.pets && data.pets.length){
+
+        const cards = document.querySelectorAll('.pet-card');
+
+        for(let i=0;i<cards.length;i++){
+          const fileInput = cards[i].querySelector('.petPhoto');
+
+          if(fileInput && fileInput.files[0]){
+            data.pets[i].petPhotoBase64 =
+              await compressImage(fileInput.files[0]);
+          }else{
+            data.pets[i].petPhotoBase64 = '';
+          }
+        }
+      }
+
+      options.body = JSON.stringify(data);
+
+      return originalFetch.call(this, url, options);
+
+    }catch(err){
+      return originalFetch.call(this, url, options);
+    }
+  };
+
+  /* ===== 4. HARD LOCK บังคับต้องมีรูป (เฉพาะสุนัข/แมว) ===== */
+  document.addEventListener('submit', function(e){
+
+    const form = e.target;
+    if(!form || form.id !== 'surveyForm') return;
+
+    const type = document.getElementById('animalType')?.value;
+    if(type !== 'สุนัข' && type !== 'แมว') return;
+
+    const cards = document.querySelectorAll('.pet-card');
+
+    for(let i=0;i<cards.length;i++){
+      const fileInput = cards[i].querySelector('.petPhoto');
+      if(!fileInput || !fileInput.files.length){
+        alert(`สัตว์ตัวที่ ${i+1} : กรุณาอัปโหลดรูปภาพ`);
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return;
+      }
+    }
+
+  }, true);
+
+})();
+</script>
+ <script>
+/* ==================================================
+   FIX: รูปสัตว์ไม่ขึ้น เพราะ pet-card ถูกสร้างทีหลัง
+   แก้โดย Hook หลัง syncPetList()
+================================================== */
+
+(function(){
+
+  function ensurePhotoBox(){
+    const type = document.getElementById('animalType')?.value;
+    if(type !== 'สุนัข' && type !== 'แมว') return;
+
+    document.querySelectorAll('.pet-card').forEach(card=>{
+      if(!card.querySelector('.petPhotoBox')){
+        const div = document.createElement('div');
+        div.className = 'petPhotoBox';
+        div.style.marginTop = '10px';
+
+        div.innerHTML = `
+          <label>รูปภาพสัตว์เลี้ยง</label>
+          <img class="petPhotoPreview"
+               style="width:120px;height:120px;object-fit:cover;border-radius:8px;display:none;margin-bottom:6px;">
+          <input type="file"
+                 class="petPhoto"
+                 accept="image/*"
+                 capture="environment">
+        `;
+
+        card.appendChild(div);
+      }
+    });
+  }
+
+  /* 🔥 Hook เข้า syncPetList */
+  const oldSync = window.syncPetList;
+  window.syncPetList = function(){
+    if(oldSync) oldSync();
+    setTimeout(ensurePhotoBox, 50);
+  };
+
+})();
+</script>
+<script>
+/* ==========================================
+   AUTO DETECT pet-card แล้วเพิ่มช่องรูป
+   ไม่พึ่ง syncPetList
+   เสถียร 100%
+========================================== */
+
+(function(){
+
+  function addPhotoBox(card){
+
+    if(card.querySelector('.petPhotoBox')) return;
+
+    const div = document.createElement('div');
+    div.className = 'petPhotoBox';
+    div.style.marginTop = '10px';
+
+    div.innerHTML = `
+      <label>รูปภาพสัตว์เลี้ยง</label>
+      <img class="petPhotoPreview"
+           style="width:120px;height:120px;object-fit:cover;border-radius:8px;display:none;margin-bottom:6px;">
+      <input type="file"
+             class="petPhoto"
+             accept="image/*"
+             capture="environment">
+    `;
+
+    card.appendChild(div);
+  }
+
+  function checkAndAdd(){
+    const type = document.getElementById('animalType')?.value;
+    if(type !== 'สุนัข' && type !== 'แมว') return;
+
+    document.querySelectorAll('.pet-card').forEach(addPhotoBox);
+  }
+
+  /* ตรวจจับการสร้าง DOM ใหม่ */
+  const observer = new MutationObserver(checkAndAdd);
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  /* ตรวจเมื่อเปลี่ยนประเภทสัตว์ */
+  document.addEventListener('change', function(e){
+    if(e.target.id === 'animalType'){
+      setTimeout(checkAndAdd, 100);
+    }
+  });
+
+})();
+</script>
+ 
+</body>
+
+</html>
